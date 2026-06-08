@@ -1,4 +1,3 @@
-using SimpleRPG;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -7,7 +6,7 @@ namespace Zadanie7
 {
     public partial class Form1 : Form
     {
-        private Gra silnikGry;
+        private Gra gra;
 
         private Panel panelStartowy;
         private Panel panelWalki;
@@ -24,7 +23,7 @@ namespace Zadanie7
         {
             InitializeComponent();
             ZbudujInterfejs();
-            silnikGry = new Gra();
+            gra = new Gra();
             PrzelaczEkran(true);
         }
 
@@ -79,9 +78,9 @@ namespace Zadanie7
             if (rbMag.Checked) wybranaKlasa = "Mag";
             else if (rbLucznik.Checked) wybranaKlasa = "Lucznik";
 
-            silnikGry.RozpocznijGre(wybranaKlasa, txtImie.Text);
+            gra.RozpocznijGre(wybranaKlasa, txtImie.Text);
             lbHistoria.Items.Clear();
-            lbHistoria.Items.Add($"Witaj {silnikGry.Gracz.Imie}! Zacznijmy walkę.");
+            lbHistoria.Items.Add($"Witaj {gra.Gracz.Imie}! Zacznijmy walkę.");
 
             AktualizujStatystyki();
             PrzelaczEkran(false);
@@ -91,7 +90,7 @@ namespace Zadanie7
 
         private void BtnAtakuj_Click(object sender, EventArgs e)
         {
-            var logi = silnikGry.WykonajTure();
+            var logi = gra.WykonajTure();
             foreach (var log in logi)
             {
                 lbHistoria.Items.Add(log);
@@ -101,12 +100,12 @@ namespace Zadanie7
 
             AktualizujStatystyki();
 
-            if (!silnikGry.Gracz.CzyZyje)
+            if (!gra.Gracz.CzyZyje)
             {
                 btnAtakuj.Enabled = false;
                 MessageBox.Show("Zginąłeś! Spróbuj ponownie.", "Koniec Gry", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            else if (!silnikGry.Przeciwnik.CzyZyje)
+            else if (!gra.Przeciwnik.CzyZyje)
             {
                 btnAtakuj.Enabled = false;
                 btnNowyPrzeciwnik.Visible = true;
@@ -115,8 +114,8 @@ namespace Zadanie7
 
         private void BtnNowyPrzeciwnik_Click(object sender, EventArgs e)
         {
-            silnikGry.Gracz.Wylecz();
-            silnikGry.GenerujPrzeciwnika();
+            gra.Gracz.Wylecz();
+            gra.GenerujPrzeciwnika();
             lbHistoria.Items.Add("--- Pojawia się nowy przeciwnik! ---");
             AktualizujStatystyki();
 
@@ -126,8 +125,8 @@ namespace Zadanie7
 
         private void AktualizujStatystyki()
         {
-            var g = silnikGry.Gracz;
-            var p = silnikGry.Przeciwnik;
+            var g = gra.Gracz;
+            var p = gra.Przeciwnik;
 
             lblGraczStats.Text = $"GRACZ\n{g.Imie}\nKlasa: {g.GetType().Name}\nPoziom: {g.Poziom}\nHP: {g.Zdrowie} / {g.MaxZdrowie}";
             lblPrzeciwnikStats.Text = $"PRZECIWNIK\n{p.Imie}\nKlasa: {p.GetType().Name}\nPoziom: {p.Poziom}\nHP: {p.Zdrowie} / {p.MaxZdrowie}";
@@ -137,11 +136,6 @@ namespace Zadanie7
         {
             panelStartowy.Visible = naStartowy;
             panelWalki.Visible = !naStartowy;
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

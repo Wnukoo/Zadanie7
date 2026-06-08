@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace SimpleRPG
+namespace Zadanie7
 {
     public abstract class Postac
     {
@@ -113,12 +113,12 @@ namespace SimpleRPG
             {
                 int obrPrzeciwnik = Przeciwnik.Atakuj();
                 Gracz.OtrzymajObrazenia(obrPrzeciwnik);
-                log.Add($"[{Przeciwnik.Imie}] atakuje za {obrPrzeciwnik} DMG!");
+                log.Add($"[{Przeciwnik.Imie}] oddaje za {obrPrzeciwnik} DMG!");
             }
             else
             {
                 log.Add($"*** {Przeciwnik.Imie} został POKONANY! ***");
-                Gracz.Poziom++;
+                Gracz.Poziom++; 
                 log.Add($"[{Gracz.Imie}] awansuje na {Gracz.Poziom} poziom!");
             }
 
